@@ -30,21 +30,28 @@
         padding-left: 16px;
     }
 
-    &__link,
-    &__toggle {
+    // Split container: link on the left, toggle button on the right.
+    &__split {
         display: flex;
+        align-items: stretch;
+        border-bottom: 1px solid $nessa-offcanvas-border-color;
+    }
+
+    &__subitem--has-children > &__split {
+        border-bottom-color: rgba($secondary, 5%);
+    }
+
+    &__link {
+        display: flex;
+        flex: 1 1 0%;
         align-items: center;
-        justify-content: space-between;
-        width: 100%;
+        min-width: 0;
         padding: 11px 0;
         font-size: 15px;
         font-weight: 500;
         color: $nessa-navlink-color;
-        text-align: left;
-        cursor: pointer;
-        background: none;
+        text-decoration: none;
         border: 0;
-        border-bottom: 1px solid $nessa-offcanvas-border-color;
         transition: color .2s;
 
         &:hover,
@@ -54,27 +61,79 @@
         }
     }
 
-    &__sublink,
-    &__subtoggle {
+    // Items without children keep the bottom border on the link itself.
+    &__item:not(&__item--has-children) > &__link {
+        border-bottom: 1px solid $nessa-offcanvas-border-color;
+    }
+
+    &__toggle {
         display: flex;
+        flex-shrink: 0;
         align-items: center;
-        justify-content: space-between;
-        width: 100%;
+        justify-content: center;
+        width: 48px;
+        padding: 0;
+        color: $nessa-navlink-color;
+        cursor: pointer;
+        background: none;
+        border: 0;
+        border-left: 1px solid $nessa-offcanvas-border-color;
+        border-radius: 0;
+        transition: color .2s, background-color .2s;
+
+        &:hover,
+        &:focus-visible {
+            color: $nessa-navlink-color-hover;
+            outline: none;
+            background-color: rgba($secondary, 6%);
+        }
+    }
+
+    &__sublink {
+        display: flex;
+        flex: 1 1 0%;
+        align-items: center;
+        min-width: 0;
         padding: 9px 0;
         font-size: 14px;
         font-weight: 400;
         color: $body-color;
-        text-align: left;
-        cursor: pointer;
-        background: none;
+        text-decoration: none;
         border: 0;
-        border-bottom: 1px solid rgba($secondary, 5%);
         transition: color .2s;
 
         &:hover,
         &:focus-visible {
             color: $nessa-navlink-color-hover;
             outline: none;
+        }
+    }
+
+    // Items without children keep the bottom border on the sublink itself.
+    &__subitem:not(&__subitem--has-children) > &__sublink {
+        border-bottom: 1px solid rgba($secondary, 5%);
+    }
+
+    &__subtoggle {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        padding: 0;
+        margin-left: 4px;
+        color: $body-color;
+        cursor: pointer;
+        background-color: rgba($secondary, 4%);
+        border: 0;
+        border-radius: 4px;
+        transition: color .2s, background-color .2s;
+
+        &:hover,
+        &:focus-visible {
+            color: $nessa-navlink-color-hover;
+            outline: none;
+            background-color: rgba($secondary, 10%);
         }
     }
 
