@@ -26,7 +26,7 @@ web_environment:
     - typo3DatabasePassword=db
     - typo3DatabasePort=3306
     - typo3DatabaseName=testing
-nodejs_version: "22"
+nodejs_version: "24"
 corepack_enable: false
 
 # Key features of DDEV's config.yaml:

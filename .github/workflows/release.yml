@@ -54,7 +54,7 @@ jobs:
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '22'
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org'
 
       - name: Bump version in package.json and package-lock.json
@@ -69,13 +69,14 @@ jobs:
       - name: Build frontend assets
         run: npm run build
 
-      # npm publish is the second gate: it runs before any git push, so an
-      # invalid NPM_TOKEN fails the run without leaving a dangling commit or tag.
+      # npm publish is the second gate: it runs before any git push, so a
+      # failed publish won't leave a dangling commit or tag.
+      # Authentication via OIDC trusted publishing — no long-lived token needed.
       # (Only source is published — see the "files" field in package.json.)
       - name: Publish to npmjs.com
-        run: npm publish --provenance --access public --tag ${{ steps.meta.outputs.npm_tag }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          npm config delete //registry.npmjs.org/:_authToken
+          npm publish --provenance --access public --tag ${{ steps.meta.outputs.npm_tag }}
 
       - name: Commit version bump to main
         working-directory: .

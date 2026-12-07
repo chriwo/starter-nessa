@@ -63,7 +63,7 @@
 		"vite-plugin-static-copy": "^3.4.0"
 	},
 	"engines": {
-		"node": ">=20.19 <23",
+		"node": ">=22.14 <25",
 		"npm": ">=10"
 	},
 	"repository": {
