@@ -74,7 +74,9 @@ jobs:
       # Authentication via OIDC trusted publishing — no long-lived token needed.
       # (Only source is published — see the "files" field in package.json.)
       - name: Publish to npmjs.com
-        run: npm publish --provenance --access public --tag ${{ steps.meta.outputs.npm_tag }}
+        run: |
+          npm config delete //registry.npmjs.org/:_authToken
+          npm publish --provenance --access public --tag ${{ steps.meta.outputs.npm_tag }}
 
       - name: Commit version bump to main
         working-directory: .
